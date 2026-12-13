@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="dusk">
   <head>
     <!-- Google Analytics 4 -->
     <script
@@ -74,187 +74,132 @@
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600&display=swap"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <!-- Reading progress -->
-    <div class="progress" aria-hidden="true"></div>
-
-    <!-- Navigation -->
-    <nav class="navbar">
-      <div class="nav-container">
-        <a href="#top" class="nav-logo" aria-label="Salim Omrani">
-          <span class="logo-text">SO<span class="logo-dot">.</span></span>
-        </a>
-        <ul class="nav-menu" id="menu">
-          <li>
-            <a href="#about" data-text="Profil" data-i18n="nav.about">Profil</a>
-          </li>
-          <li><a href="#skills" data-text="Stack">Stack</a></li>
-          <li>
-            <a
-              href="#experience"
-              data-text="Parcours"
-              data-i18n="nav.experience"
-              >Parcours</a
-            >
-          </li>
-          <li>
-            <a href="#projects" data-text="Projets" data-i18n="nav.projects"
-              >Projets</a
-            >
-          </li>
-          <li><a href="#contact" data-text="Contact">Contact</a></li>
-        </ul>
-        <div class="nav-actions">
-          <button class="lang-toggle" aria-label="Toggle language">
-            <span class="lang-text">FR</span>
-          </button>
-          <button class="motion" aria-label="Pause" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
-              <path class="play" d="M6 3l14 9-14 9z"/>
-            </svg>
-          </button>
-          <button class="theme-toggle" aria-label="Toggle dark mode">
-            <svg
-              class="moon-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-            <svg
-              class="sun-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-          </button>
-          <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu">
-            <span></span>
-            <span></span>
-          </button>
-        </div>
-      </div>
+    <div id="landscape" aria-hidden="true">
+      <div id="sun"></div>
+      <div id="world"></div>
+      <div class="meteor"></div>
+      <div class="texture"></div>
+    </div>
+    <nav class="bar">
+      <a href="#top" class="logo" aria-label="Salim Omrani" data-go="0">SO<span>✳</span></a>
+      <button data-panel="about"><span data-i18n="book">CV complet</span></button>
+      <button data-go="7"><span data-i18n="skip">Contact</span></button>
+      <button class="lang-toggle" aria-label="Langue / Language"><span class="lang-text">FR</span></button>
+      <button class="motion" aria-pressed="false" aria-label="Pause">Ⅱ</button>
+      <button class="theme-toggle" aria-label="Mode nuit / Night mode" aria-pressed="false">☾</button>
+      <a class="pdf" download href="salim_omrani_cv_final.pdf">CV ↓</a>
     </nav>
-
     <main>
-      <!-- Hero Section -->
-      <header class="hero" id="top">
-        <div class="hero-container">
-          <div class="hero-content">
-            <div class="hero-badge">
-              <span class="badge-dot"></span>
-              <span data-i18n="hero.badge"
-                >En mission, ouvert aux échanges</span
-              >
-            </div>
-            <h1 class="hero-title">
-              <span class="title-line">Salim</span>
-              <span class="title-line">Omrani<span class="dot">.</span></span>
-            </h1>
-            <div class="hero-role">
-              <span class="role-label" data-i18n="hero.role">Développeur full-stack senior</span>
-              <span class="role-divider">/</span>
-              <span class="role-tech">Java &amp; Angular</span>
-            </div>
-            <p
-              class="hero-tagline"
-              data-i18n="hero.tagline"
-              data-i18n-html="true"
-            >
-              Je pilote le développement du CRM de la <em>BRED</em> avec Angular, Spring Boot et Codex. Chez Saint-Gobain, j’ai réduit la durée des tests Jest de <em>30 à 14 minutes</em>.
-            </p>
-            <div class="hero-cta">
-              <a href="#contact" class="btn btn-primary">
-                <span data-i18n="hero.cta.contact">Me contacter</span>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-              <a
-                href="salim_omrani_cv_final.pdf"
-                download
-                class="btn btn-ghost"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"
-                  />
-                </svg>
-                <span data-i18n="hero.cta.download">Télécharger le CV</span>
-              </a>
-            </div>
-          </div>
-          <div class="hero-visual" aria-hidden="true">
-            <canvas id="knot" width="640" height="640"></canvas>
-            <div class="markers"></div>
-            <span class="fig">FIG. 01 &nbsp; / &nbsp; TREFOIL</span>
-            <span class="axes">X &nbsp; Y &nbsp; Z</span>
-          </div>
+      <section class="scene cover" id="top">
+        <div class="story">
+          <div class="eyebrow"><span data-i18n="overview">10+ ans d’expérience</span> &nbsp; / &nbsp; Saint-Cloud, FR</div>
+          <h1>Salim <em>Omrani</em></h1>
+          <p class="role"><span data-i18n="position">Développeur full-stack senior</span> <b>·</b> Java &amp; Angular</p>
+          <button class="action" data-go="1"><span data-i18n="go">Explorer mon parcours</span> <span>↓</span></button>
         </div>
-        <div class="hero-base">
-          <div class="hero-stats">
-              <div class="stat">
-                <span class="stat-value"
-                  >10<span class="stat-plus">+</span></span
-                >
-                <span class="stat-label" data-i18n="hero.stats.years"
-                  >ans d’expérience</span
-                >
-              </div>
-              <div class="stat-divider"></div>
-              <div class="stat">
-                <span class="stat-value">5</span>
-                <span class="stat-label" data-i18n="hero.stats.companies"
-                  >entreprises</span
-                >
-              </div>
-              <div class="stat-divider"></div>
-              <div class="stat">
-                <span class="stat-value">885</span>
-                <span class="stat-label">TOEIC</span>
-              </div>
-            </div>
-          <a class="scroll-cue" href="#about"><span data-i18n="hero.scroll">Découvrir</span> <span aria-hidden="true">↓</span></a>
+      </section>
+      <section class="scene" id="scene-bred">
+        <div class="story">
+          <div class="eyebrow"><span data-i18n="experience.bred.date">Mai 2026 – Aujourd’hui</span></div>
+          <h2>BRED Banque Populaire</h2>
+          <p class="role">Lead AI Software Engineer</p>
+          <p class="summary"><span data-i18n="spot.bred">Je pilote le développement d’un CRM bancaire avec Angular et Spring Boot, des spécifications OpenSpec aux tests avec Codex.</span></p>
+          <button class="action" data-panel="bred"><span data-i18n="details">Voir la mission</span> <span>↗</span></button>
         </div>
-      </header>
-
-      <!-- About Section -->
+      </section>
+      <section class="scene" id="scene-sg">
+        <div class="story">
+          <div class="eyebrow"><span data-i18n="experience.sg.date">Avril 2022 – Mai 2025</span></div>
+          <h2>Saint-Gobain</h2>
+          <p class="role">Angular · Java · ERP ATLAS</p>
+          <p class="summary"><span data-i18n="spot.sg">J’ai piloté la migration Angular 9 → 15 pour 15 000 utilisateurs et réduit la durée des tests Jest de 30 à 14 minutes.</span></p>
+          <button class="action" data-panel="sg"><span data-i18n="details">Voir la mission</span> <span>↗</span></button>
+        </div>
+      </section>
+      <section class="scene" id="scene-te">
+        <div class="story">
+          <div class="eyebrow"><span data-i18n="experience.te.date">Févr. 2019 – Mars 2022</span></div>
+          <h2>TotalEnergies</h2>
+          <p class="role">Software Engineer · Digital Factory</p>
+          <p class="summary"><span data-i18n="spot.te">J’ai créé un socle Angular et Laravel réutilisable et développé un outil de comparaison de fluides pour les équipes métier.</span></p>
+          <button class="action" data-panel="te"><span data-i18n="details">Voir la mission</span> <span>↗</span></button>
+        </div>
+      </section>
+      <section class="scene" id="scene-al">
+        <div class="story">
+          <div class="eyebrow"><span data-i18n="experience.al.date">Oct. 2017 – Janv. 2019</span></div>
+          <h2>Allianz France</h2>
+          <p class="role">Angular · Java · Spring Boot</p>
+          <p class="summary"><span data-i18n="spot.al">J’ai refondu l’application « Devoir de conseil » d’AngularJS vers Angular, puis automatisé les livraisons avec Jenkins.</span></p>
+          <button class="action" data-panel="al"><span data-i18n="details">Voir la mission</span> <span>↗</span></button>
+        </div>
+      </section>
+      <section class="scene" id="scene-ap">
+        <div class="story">
+          <div class="eyebrow"><span data-i18n="experience.ap.date">Oct. 2014 – Sept. 2017</span></div>
+          <h2>Aptiv</h2>
+          <p class="role">Java EE · Laravel · Vue.js</p>
+          <p class="summary"><span data-i18n="spot.ap">J’ai remplacé les suivis papier et Excel par deux applications dédiées à la maintenance industrielle et aux commandes de pièces.</span></p>
+          <button class="action" data-panel="ap"><span data-i18n="details">Voir la mission</span> <span>↗</span></button>
+        </div>
+      </section>
+      <section class="scene" id="scene-projects">
+        <div class="story">
+          <div class="eyebrow">ForgeKit · RAGKit · TruckTrack</div>
+          <h2><span data-i18n="experiments">Projets personnels</span></h2>
+          
+          <p class="summary"><span data-i18n="spot.projects">Du suivi GPS en temps réel à la recherche documentaire avec des modèles locaux, explorez cinq de mes projets personnels.</span></p>
+          <button class="action" data-panel="projects"><span data-i18n="gallery">Voir les projets</span> <span>↗</span></button>
+        </div>
+      </section>
+      <section class="scene" id="scene-contact">
+        <div class="story">
+          <div class="eyebrow">Saint-Cloud · France</div>
+          <h2><span data-i18n="talk">On échange ?</span></h2>
+          
+          <p class="summary"><span data-i18n="spot.contact">En mission, ouvert aux échanges</span></p>
+          <a class="action" href="mailto:omrani_salim@outlook.fr">omrani_salim@outlook.fr ↗</a><a class="phone" href="tel:+33689819431">06 89 81 94 31</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="left"><button class="index" aria-haspopup="dialog"><span aria-hidden="true">☰</span> <span data-i18n="chapters">Chapitres</span></button>
+      <button class="tour" aria-pressed="false" aria-label="Lecture automatique / Auto-play">▶ <span data-i18n="tour">Lecture</span></button></div>
+      <div class="rail"><button data-go="0" aria-label="Accueil"><i></i></button><button data-go="1" aria-label="BRED"><i></i></button><button data-go="2" aria-label="Saint-Gobain"><i></i></button><button data-go="3" aria-label="TotalEnergies"><i></i></button><button data-go="4" aria-label="Allianz"><i></i></button><button data-go="5" aria-label="Aptiv"><i></i></button><button data-go="6" aria-label="Projets"><i></i></button><button data-go="7" aria-label="Contact"><i></i></button></div>
+      <div class="controls">
+        <output>01 / 08</output>
+        <button id="prev" aria-label="Précédent / Previous">←</button>
+        <button id="next" aria-label="Suivant / Next">→</button>
+      </div>
+    </footer>
+    <dialog id="directory" aria-label="Chapitres / Chapters">
+      <div class="tools"><span data-i18n="chapters">Chapitres</span><button class="close" aria-label="Fermer / Close">×</button></div>
+      <button data-go="0"><small>01</small> <span data-i18n="begin">Accueil</span> <span>↗</span></button><button data-go="1"><small>02</small> BRED <span>↗</span></button><button data-go="2"><small>03</small> Saint-Gobain <span>↗</span></button><button data-go="3"><small>04</small> TotalEnergies <span>↗</span></button><button data-go="4"><small>05</small> Allianz <span>↗</span></button><button data-go="5"><small>06</small> Aptiv <span>↗</span></button><button data-go="6"><small>07</small> <span data-i18n="work">Projets</span> <span>↗</span></button><button data-go="7"><small>08</small> Contact <span>↗</span></button>
+      <button data-panel="about"><span data-i18n="book">CV complet</span> ↗</button>
+    </dialog>
+    <dialog id="reader" aria-label="Curriculum vitae">
+      <div class="tools">
+        <button data-panel="about"><span data-i18n="book">CV complet</span></button>
+        <button data-panel="skills">Stack</button>
+        <button data-panel="experience"><span data-i18n="jobs">Parcours</span></button>
+        <button data-panel="projects"><span data-i18n="work">Projets</span></button>
+        <button class="close" aria-label="Fermer / Close">×</button>
+      </div>
+      <div class="paper">
+        <div class="byline">Salim Omrani <a download href="salim_omrani_cv_final.pdf">PDF ↓</a></div>
+        <!-- About Section -->
       <section id="about" class="section section-about">
         <div class="container">
           <div class="section-header">
-            <span class="section-number">01</span>
             <h2 class="section-title" data-i18n="about.title">À propos</h2>
           </div>
           <div class="about-grid">
@@ -340,12 +285,10 @@
           </div>
         </div>
       </section>
-
       <!-- Skills Section -->
       <section id="skills" class="section section-skills">
         <div class="container">
           <div class="section-header">
-            <span class="section-number">02</span>
             <h2 class="section-title" data-i18n="skills.title">
               Stack technique
             </h2>
@@ -431,16 +374,14 @@
           </div>
         </div>
       </section>
-
       <!-- Experience Section -->
       <section id="experience" class="section section-experience">
         <div class="container">
           <div class="section-header">
-            <span class="section-number">03</span>
             <h2 class="section-title" data-i18n="experience.title">Parcours</h2>
           </div>
           <div class="experience-list">
-            <article class="exp-card" data-sector="finance">
+            <article id="bred" class="exp-card" data-sector="finance">
               <div class="exp-period">
                 <span class="exp-year">2026</span>
                 <span class="exp-duration" data-i18n="experience.bred.duration">En cours</span>
@@ -474,8 +415,7 @@
                 </div>
               </div>
             </article>
-
-            <article class="exp-card" data-sector="construction">
+            <article id="sg" class="exp-card" data-sector="construction">
               <div class="exp-period">
                 <span class="exp-year">2022</span>
                 <span class="exp-duration" data-i18n="experience.sg.duration"
@@ -531,8 +471,7 @@
                 </div>
               </div>
             </article>
-
-            <article class="exp-card" data-sector="energy">
+            <article id="te" class="exp-card" data-sector="energy">
               <div class="exp-period">
                 <span class="exp-year">2019</span>
                 <span class="exp-duration" data-i18n="experience.te.duration"
@@ -579,8 +518,7 @@
                 </div>
               </div>
             </article>
-
-            <article class="exp-card" data-sector="finance">
+            <article id="al" class="exp-card" data-sector="finance">
               <div class="exp-period">
                 <span class="exp-year">2017</span>
                 <span class="exp-duration" data-i18n="experience.al.duration"
@@ -623,8 +561,7 @@
                 </div>
               </div>
             </article>
-
-            <article class="exp-card" data-sector="automotive">
+            <article id="ap" class="exp-card" data-sector="automotive">
               <div class="exp-period">
                 <span class="exp-year">2014</span>
                 <span class="exp-duration" data-i18n="experience.ap.duration"
@@ -667,17 +604,14 @@
           </div>
         </div>
       </section>
-
       <!-- Projects Section -->
       <section id="projects" class="section section-projects">
         <div class="container">
           <div class="section-header">
-            <span class="section-number">04</span>
             <h2 class="section-title" data-i18n="projects.title">Projets</h2>
           </div>
           <div class="projects-grid">
             <article class="project-card project-featured">
-              <div class="project-image" aria-hidden="true"><span>01</span></div>
               <div class="project-info">
                 <span class="project-date" data-i18n="projects.forgekit.date"
                   >Fév 2026</span
@@ -736,9 +670,7 @@
                 </a>
               </div>
             </article>
-
             <article class="project-card project-featured">
-              <div class="project-image" aria-hidden="true"><span>02</span></div>
               <div class="project-info">
                 <span class="project-date" data-i18n="projects.hra.date"
                   >Fév 2026</span
@@ -790,9 +722,7 @@
                 </a>
               </div>
             </article>
-
             <article class="project-card project-featured">
-              <div class="project-image" aria-hidden="true"><span>03</span></div>
               <div class="project-info">
                 <span class="project-date" data-i18n="projects.ragkit.date"
                   >Fév 2026</span
@@ -845,9 +775,7 @@
                 </a>
               </div>
             </article>
-
             <article class="project-card">
-              <div class="project-image" aria-hidden="true"><span>04</span></div>
               <div class="project-info">
                 <span class="project-date" data-i18n="projects.truck.date"
                   >Déc 2025</span
@@ -895,9 +823,7 @@
                 </a>
               </div>
             </article>
-
             <article class="project-card">
-              <div class="project-image" aria-hidden="true"><span>05</span></div>
               <div class="project-info">
                 <span class="project-date" data-i18n="projects.blog.date"
                   >Nov 2025</span
@@ -965,12 +891,10 @@
           </div>
         </div>
       </section>
-
       <!-- Contact Section -->
       <section id="contact" class="section section-contact">
         <div class="container">
           <div class="section-header">
-            <span class="section-number">05</span>
             <h2 class="section-title">Contact</h2>
           </div>
           <div class="contact-content">
@@ -1024,18 +948,9 @@
           </div>
         </div>
       </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-content">
-          <span class="footer-copy">© 2026 Salim Omrani</span>
-          <span class="footer-location">Saint-Cloud, France</span>
-        </div>
+    
       </div>
-    </footer>
-
+    </dialog>
     <script src="script.js"></script>
   </body>
 </html>
