@@ -9,11 +9,12 @@ const translations = {
     "hero.badge": "Currently on assignment, open to conversations",
     "hero.tagline":
       "I lead development of the <em>BRED</em> CRM using Angular, Spring Boot and Codex. At Saint-Gobain, I cut Jest test time from <em>30 to 14 minutes</em>.",
-    "hero.stats.years": "years XP",
+    "hero.stats.years": "years of experience",
     "hero.stats.companies": "companies",
     "hero.cta.contact": "Contact me",
     "hero.cta.download": "Download CV",
-    "hero.scroll": "Scroll",
+    "hero.scroll": "Explore",
+    "hero.role": "Senior full-stack developer",
     "about.title": "About",
     "about.intro":
       "I’m a freelance developer specializing in <strong>Angular and Java / Spring Boot</strong> with over 10 years of experience in banking, distribution, energy, insurance and manufacturing.",
@@ -117,7 +118,7 @@ const translations = {
       "Modern Full-Stack deployed on <strong>Kubernetes (EKS)</strong>",
     "projects.blog.feature2": "Complete CI/CD: GitLab CI, Docker Buildx, kOps",
     "projects.blog.feature3": "Infrastructure as Code on AWS EKS",
-    "contact.intro": "Interested in my profile? Feel free to contact me.",
+    "contact.intro": "Let’s talk about your project.",
   },
   fr: {
     "nav.about": "Profil",
@@ -126,11 +127,12 @@ const translations = {
     "hero.badge": "En mission, ouvert aux échanges",
     "hero.tagline":
       "Je pilote le développement du CRM de la <em>BRED</em> avec Angular, Spring Boot et Codex. Chez Saint-Gobain, j’ai réduit la durée des tests Jest de <em>30 à 14 minutes</em>.",
-    "hero.stats.years": "ans d'XP",
+    "hero.stats.years": "ans d’expérience",
     "hero.stats.companies": "entreprises",
     "hero.cta.contact": "Me contacter",
-    "hero.cta.download": "Télécharger CV",
-    "hero.scroll": "Scroll",
+    "hero.cta.download": "Télécharger le CV",
+    "hero.scroll": "Découvrir",
+    "hero.role": "Développeur full-stack senior",
     "about.title": "À propos",
     "about.intro":
       "Développeur freelance spécialisé en <strong>Angular et Java / Spring Boot</strong>, j’ai plus de 10 ans d’expérience dans la banque, la distribution, l’énergie, l’assurance et l’industrie.",
@@ -236,14 +238,14 @@ const translations = {
       "Full-Stack moderne déployé sur <strong>Kubernetes (EKS)</strong>",
     "projects.blog.feature2": "CI/CD complète : GitLab CI, Docker Buildx, kOps",
     "projects.blog.feature3": "Infrastructure as Code sur AWS EKS",
-    "contact.intro": "Intéressé par mon profil ? N'hésitez pas à me contacter.",
+    "contact.intro": "Parlons de votre projet.",
   },
 };
 
 // Language Toggle
 const langToggle = document.querySelector(".lang-toggle");
 const langText = document.querySelector(".lang-text");
-let currentLang = localStorage.getItem("lang") || "fr";
+let currentLang = localStorage.getItem("lang") === "en" ? "en" : "fr";
 
 function setLanguage(lang) {
   currentLang = lang;
@@ -274,17 +276,7 @@ langToggle.addEventListener("click", () => {
 // Dark Mode Toggle
 const themeToggle = document.querySelector(".theme-toggle");
 
-// Check for saved theme preference or default to system preference
-const savedTheme = localStorage.getItem("theme");
-const systemPrefersDark = window.matchMedia(
-  "(prefers-color-scheme: dark)",
-).matches;
-
-if (savedTheme) {
-  html.setAttribute("data-theme", savedTheme);
-} else if (systemPrefersDark) {
-  html.setAttribute("data-theme", "dark");
-}
+if (localStorage.getItem("theme") === "light") html.dataset.theme = "light";
 
 themeToggle.addEventListener("click", () => {
   const currentTheme = html.getAttribute("data-theme");
@@ -294,224 +286,171 @@ themeToggle.addEventListener("click", () => {
   localStorage.setItem("theme", newTheme);
 });
 
-// Mobile Navigation Toggle
-const navToggle = document.querySelector(".nav-toggle");
-const navMenu = document.querySelector(".nav-menu");
-
-navToggle.addEventListener("click", () => {
-  navMenu.classList.toggle("active");
-  navToggle.classList.toggle("active");
+const menu = document.querySelector(".nav-menu");
+const toggle = document.querySelector(".nav-toggle");
+function openMenu(open) {
+  toggle.setAttribute("aria-expanded", String(open));
+  menu.classList.toggle("active", open);
+}
+toggle.addEventListener("click", () => openMenu(!menu.classList.contains("active")));
+document.addEventListener("click", e => {
+  if (!toggle.contains(e.target)) openMenu(false);
 });
-
-// Close mobile menu when clicking a link
-document.querySelectorAll(".nav-menu a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navMenu.classList.remove("active");
-    navToggle.classList.remove("active");
-  });
-});
-
-// Navbar background on scroll
-const navbar = document.querySelector(".navbar");
-
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 50) {
-    navbar.style.boxShadow = "0 2px 20px rgba(0, 0, 0, 0.1)";
-  } else {
-    navbar.style.boxShadow = "none";
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && menu.classList.contains("active")) {
+    openMenu(false);
+    toggle.focus();
   }
 });
 
-// Intersection Observer for scroll animations
-const observerOptions = {
-  root: null,
-  rootMargin: "-50px",
-  threshold: 0.15,
-};
+const motionButton = document.querySelector(".motion");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let paused = reduced.matches || localStorage.getItem("motion") === "off";
+const progress = document.querySelector(".progress");
+const links = [...menu.querySelectorAll("a")];
+const panels = links.map(link => document.querySelector(link.hash));
 
-const scrollObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      // Don't unobserve to allow re-animation on scroll up/down
-    }
+function readPosition() {
+  const max = html.scrollHeight - innerHeight;
+  progress.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+  let current = -1;
+  panels.forEach((section, i) => {
+    if (section.getBoundingClientRect().top <= innerHeight * .42) current = i;
   });
-}, observerOptions);
+  if (scrollY >= max - 2) current = panels.length - 1;
+  links.forEach((link, i) => {
+    if (i === current) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+addEventListener("scroll", readPosition, { passive: true });
+addEventListener("resize", readPosition);
+readPosition();
 
-// Observe all animated elements
-const animatedElements = document.querySelectorAll(
-  ".fade-in-up, .scale-fade, .slide-in-left, .slide-in-right, .stagger-children, " +
-    ".section-header, .about-grid, .skills-grid, .experience-list, .projects-grid, .contact-content",
-);
-
-animatedElements.forEach((el) => {
-  // Add default fade-in-up class if no animation class present
-  if (
-    !el.classList.contains("fade-in-up") &&
-    !el.classList.contains("scale-fade") &&
-    !el.classList.contains("slide-in-left") &&
-    !el.classList.contains("slide-in-right") &&
-    !el.classList.contains("stagger-children")
-  ) {
-    el.classList.add("fade-in-up");
+// Reveal on entry only. Sections remain readable without JavaScript.
+const reveal = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    reveal.unobserve(target);
+    if (!paused) target.classList.add("enter");
   }
-  scrollObserver.observe(el);
 });
+document.querySelectorAll(".section-header,.about-intro,.detail-card,.skill-card,.exp-card,.project-card,.contact-link")
+  .forEach(element => reveal.observe(element));
 
-// Add stagger animation to grids
-document
-  .querySelectorAll(".skills-grid, .about-details, .projects-grid")
-  .forEach((el) => {
-    el.classList.add("stagger-children");
-    scrollObserver.observe(el);
-  });
-
-// Observe exp-cards for visibility (they have their own CSS animation)
-document.querySelectorAll(".exp-card").forEach((el) => {
-  scrollObserver.observe(el);
-});
-
-// Parallax effect for hero gradient
-const heroGradient = document.querySelector(".hero-gradient");
-if (heroGradient) {
-  window.addEventListener(
-    "scroll",
-    () => {
-      const scrolled = window.pageYOffset;
-      const rate = scrolled * 0.3;
-      heroGradient.style.transform = `translateY(${rate}px)`;
-    },
-    { passive: true },
-  );
-}
-
-// Mouse move parallax for floating badges
-const floatingBadges = document.querySelectorAll(".floating-badge");
-if (floatingBadges.length > 0) {
-  document.addEventListener(
-    "mousemove",
-    (e) => {
-      const mouseX = e.clientX / window.innerWidth - 0.5;
-      const mouseY = e.clientY / window.innerHeight - 0.5;
-
-      floatingBadges.forEach((badge, index) => {
-        const depth = (index + 1) * 10;
-        const moveX = mouseX * depth;
-        const moveY = mouseY * depth;
-        badge.style.transform = `translate(${moveX}px, ${moveY}px)`;
-      });
-    },
-    { passive: true },
-  );
-}
-
-// Counter animation for stats
-const animateCounter = (element, target, duration = 2000) => {
-  const start = 0;
-  const increment = target / (duration / 16);
-  let current = start;
-
-  const updateCounter = () => {
-    current += increment;
-    if (current < target) {
-      element.textContent = Math.floor(current);
-      requestAnimationFrame(updateCounter);
-    } else {
-      element.textContent = target;
+// Each project has a different family of contour lines.
+document.querySelectorAll(".project-image").forEach((art, i) => {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 600 180");
+  svg.setAttribute("preserveAspectRatio", "none");
+  for (let k = 0; k < 40; k++) {
+    const path = document.createElementNS(svg.namespaceURI, "path");
+    let d = "";
+    for (let x = -20; x <= 620; x += 4) {
+      const t = x / 600;
+      const y = 12 + k * 4 + 66 * Math.sin(t * (6 + i) + k * .068 + i) * Math.sin(t * 3.14);
+      d += (d ? "L" : "M") + x + " " + y.toFixed(1);
     }
+    path.setAttribute("d", d);
+    svg.append(path);
+  }
+  art.append(svg);
+});
+
+// Orthographic projection of a trefoil tube. Each ring is normal to
+// the curve's tangent. Paint far rings first to hide the back crossings.
+const canvas = document.querySelector("#knot");
+const ctx = canvas.getContext("2d");
+const tau = Math.PI * 2;
+const { sin, cos } = Math;
+const rings = Array.from({ length: 216 }, (_, i) => {
+  const t = tau * i / 216;
+  return {
+    x: sin(t) + 2 * sin(2*t), y: cos(t) - 2 * cos(2*t), z: -sin(3*t),
+    dx: cos(t) + 4 * cos(2*t), dy: -sin(t) + 4 * sin(2*t), dz: -3 * cos(3*t),
+    phase: t,
   };
-
-  updateCounter();
-};
-
-// Observe stats for counter animation
-const statsObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const statValues = entry.target.querySelectorAll(".stat-value");
-        statValues.forEach((stat) => {
-          const text = stat.textContent;
-          const number = parseInt(text);
-          if (!isNaN(number) && !stat.dataset.animated) {
-            stat.dataset.animated = "true";
-            const suffix = text.replace(number, "");
-            animateCounter(stat, number, 1500);
-            // Re-add suffix after animation
-            setTimeout(() => {
-              stat.innerHTML = `${number}<span class="stat-plus">${suffix.includes("+") ? "+" : ""}</span>`;
-            }, 1600);
-          }
-        });
-        statsObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.5 },
-);
-
-const heroStats = document.querySelector(".hero-stats");
-if (heroStats) {
-  statsObserver.observe(heroStats);
-}
-
-// Active navigation link on scroll
-const sections = document.querySelectorAll("section[id]");
-
-window.addEventListener("scroll", () => {
-  const scrollY = window.pageYOffset;
-
-  sections.forEach((section) => {
-    const sectionHeight = section.offsetHeight;
-    const sectionTop = section.offsetTop - 100;
-    const sectionId = section.getAttribute("id");
-    const navLink = document.querySelector(`.nav-menu a[href="#${sectionId}"]`);
-
-    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-      navLink?.classList.add("active");
-    } else {
-      navLink?.classList.remove("active");
-    }
-  });
 });
+let time = 0, last = 0, frame = 0, visible = false;
+let pitch = 0, yaw = 0, targetPitch = 0, targetYaw = 0;
+canvas.addEventListener("pointermove", e => {
+  const box = canvas.getBoundingClientRect();
+  targetPitch = ((e.clientY - box.top) / box.height - .5) * .85;
+  targetYaw = ((e.clientX - box.left) / box.width - .5) * 1.1;
+});
+canvas.addEventListener("pointerleave", () => { targetPitch = targetYaw = 0; });
 
-// Add active style for nav links
-const navActiveStyle = document.createElement("style");
-navActiveStyle.textContent = `
-    .nav-menu a.active {
-        color: var(--primary);
-        background: rgba(37, 99, 235, 0.1);
-    }
-`;
-document.head.appendChild(navActiveStyle);
-
-// Typing effect for code block (optional enhancement)
-const codeBlock = document.querySelector(".code-block code");
-if (codeBlock) {
-  const originalHTML = codeBlock.innerHTML;
-  codeBlock.innerHTML = "";
-
-  let i = 0;
-  const typeWriter = () => {
-    if (i < originalHTML.length) {
-      // Handle HTML tags
-      if (originalHTML[i] === "<") {
-        const closeTag = originalHTML.indexOf(">", i);
-        codeBlock.innerHTML += originalHTML.substring(i, closeTag + 1);
-        i = closeTag + 1;
-      } else {
-        codeBlock.innerHTML += originalHTML[i];
-        i++;
-      }
-      setTimeout(typeWriter, 15);
-    }
-  };
-
-  // Start typing effect after a short delay
-  setTimeout(typeWriter, 500);
+function draw() {
+  if (!ctx || !canvas.clientWidth) return;
+  const size = Math.min(1500, Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2)));
+  if (canvas.width !== size) canvas.width = canvas.height = size;
+  ctx.setTransform(size/8, 0, 0, size/8, size/2, size/2);
+  ctx.clearRect(-4, -4, 8, 8);
+  const a = .24 * sin(time * .57) + pitch;
+  const b = .28 * cos(time * .41) + yaw;
+  const c = time * .16 - .38;
+  const dark = html.dataset.theme === "dark";
+  ctx.rotate(c);
+  function project(x, y, z) {
+    const depth = y * sin(a) + z * cos(a);
+    return [x * cos(b) + depth * sin(b), y * cos(a) - z * sin(a), depth * cos(b) - x * sin(b)];
+  }
+  const view = rings.map(r => {
+    const [x,y,z] = project(r.x,r.y,r.z);
+    const [u,v,w] = project(r.dx,r.dy,r.dz);
+    return {x,y,z, angle: Math.atan2(v,u), ratio: Math.abs(w)/Math.hypot(u,v,w), phase:r.phase};
+  });
+  view.sort((p,q) => p.z - q.z);
+  ctx.fillStyle = dark ? "#0a110e" : "#f1f5ed";
+  ctx.lineWidth = .013;
+  for (const r of view) {
+    const radius = .72 + .075 * sin(3*r.phase - time * 1.5);
+    const glint = Math.pow(.5 + .5 * cos(r.phase * 3 - time * 1.9), 6);
+    const light = (dark ? 57 : 31) + r.z * 13 + glint * 18;
+    ctx.strokeStyle = dark ? 'hsl('+(82 + 10*r.z)+' 98% '+light+'%)' :
+      'hsl(105 76% '+(45-light*.4)+'%)';
+    ctx.beginPath();
+    ctx.ellipse(r.x,r.y,Math.max(.003,radius*r.ratio),radius,r.angle,0,tau);
+    ctx.fill();
+    ctx.stroke();
+  }
 }
+function tick(now) {
+  if (now - last >= 1000 / 40) {
+    time += Math.min(50, now - last) / 1000;
+    last = now;
+    pitch += (targetPitch - pitch) * .09;
+    yaw += (targetYaw - yaw) * .09;
+    draw();
+  }
+  frame = requestAnimationFrame(tick);
+}
+function syncMotion() {
+  cancelAnimationFrame(frame);
+  html.classList.toggle("paused", paused);
+  motionButton.setAttribute("aria-pressed", String(paused));
+  motionButton.setAttribute("aria-label", paused ? "Play / Reprendre" : "Pause");
+  draw();
+  if (visible && !paused && !document.hidden) frame = requestAnimationFrame(tick);
+}
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  syncMotion();
+}).observe(canvas);
+new ResizeObserver(draw).observe(canvas);
+themeToggle.addEventListener("click", draw);
+document.addEventListener("visibilitychange", syncMotion);
+motionButton.addEventListener("click", () => {
+  paused = !paused;
+  localStorage.setItem("motion", paused ? "off" : "on");
+  syncMotion();
+});
+reduced.addEventListener("change", () => {
+  paused = reduced.matches || localStorage.getItem("motion") === "off";
+  syncMotion();
+});
+syncMotion();
 
-// ===========================================
 // Google Analytics 4 - Custom Event Tracking
 // ===========================================
 
@@ -623,14 +562,13 @@ document.querySelectorAll("section[id]").forEach((section) => {
 // 7. Language Toggle Tracking
 document.querySelector(".lang-toggle")?.addEventListener("click", () => {
   trackEvent("language_change", {
-    new_language: currentLang === "fr" ? "en" : "fr",
+    new_language: currentLang,
   });
 });
 
 // 8. Theme Toggle Tracking
 document.querySelector(".theme-toggle")?.addEventListener("click", () => {
-  const newTheme =
-    html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  const newTheme = html.dataset.theme;
   trackEvent("theme_change", {
     new_theme: newTheme,
   });
