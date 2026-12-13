@@ -6,9 +6,9 @@ const translations = {
     "nav.about": "About",
     "nav.experience": "Experience",
     "nav.projects": "Projects",
-    "hero.badge": "Available for new opportunities",
+    "hero.badge": "Currently on assignment, open to conversations",
     "hero.tagline":
-      "I build with <em>agentic AI</em> at the core of my workflow — <em>Claude Code</em>, <em>Codex CLI</em> and MCP — to ship faster with higher quality.",
+      "I lead development of the <em>BRED</em> CRM using Angular, Spring Boot and Codex. At Saint-Gobain, I cut Jest test time from <em>30 to 14 minutes</em>.",
     "hero.stats.years": "years XP",
     "hero.stats.companies": "companies",
     "hero.cta.contact": "Contact me",
@@ -16,9 +16,9 @@ const translations = {
     "hero.scroll": "Scroll",
     "about.title": "About",
     "about.intro":
-      "<strong>Full-Stack Java / Angular</strong> Developer with over 10 years of experience in web application development.",
+      "I’m a freelance developer specializing in <strong>Angular and Java / Spring Boot</strong> with over 10 years of experience in banking, distribution, energy, insurance and manufacturing.",
     "about.body":
-      "After 10 years designing full-stack solutions (Spring Boot, Angular) for Saint-Gobain, TotalEnergies and Allianz, I've pivoted to an <strong>agentic AI</strong>-centric approach: daily pair-programming with <strong>Claude Code</strong> and <strong>Codex CLI</strong>, MCP server integration and Spec-Driven workflow (spec → plan → tasks → TDD). AI agents are no longer just assistants — they're full collaborators in the dev cycle.",
+      "At Saint-Gobain, I led the Angular 9 to 15 migration for an ERP used by <strong>15,000 people</strong>. At BRED, I use OpenSpec to define business requirements and Codex to implement, test and review changes before acceptance testing.",
     "about.location": "Location",
     "about.education": "Education",
     "about.educationValue": "Master IT & IS Expert",
@@ -27,30 +27,36 @@ const translations = {
     "skills.title": "Tech Stack",
     "skills.methodologies": "Methodologies",
     "experience.title": "Experience",
+    "experience.bred.duration": "Current",
+    "experience.bred.date": "May 2026 – Present",
+    "experience.bred.project": "Enterprise CRM design and development",
+    "experience.bred.achievement1": "Leading development with OpenAI Codex across Angular micro-frontends (Native Federation) and Java / Spring Boot services",
+    "experience.bred.achievement2": "Translating business needs into OpenSpec specifications covering architecture, API contracts, tasks, acceptance criteria and tests",
+    "experience.bred.achievement3": "Tracking requirements through acceptance testing and using AI for code reviews, testing, deployment and troubleshooting",
     "experience.sg.duration": "3 yrs",
-    "experience.sg.date": "Mar 2022 – May 2025",
+    "experience.sg.date": "Apr 2022 – May 2025",
     "experience.sg.role":
       "Front-End Angular Developer (70%) / Back-End Java (30%)",
     "experience.sg.project":
       "ERP ATLAS Project — <strong>15,000 users</strong>",
     "experience.sg.achievement1":
-      "Detected and fixed memory leaks via Chrome Profiler, significantly improving performance",
+      "Diagnosed and fixed memory leaks using Chrome DevTools",
     "experience.sg.achievement2":
       "Jest tests optimization: <strong>30 min → 14 min (-53%)</strong> via direct component instantiation",
     "experience.sg.achievement3":
-      "Led Angular 9 → 15 migration, NgRx and Component Store modernization",
+      "Led the Angular 9 to 15 migration and modernized state management with NgRx and ComponentStore",
     "experience.sg.achievement4":
-      "Integrated <strong>GitHub Copilot / ChatGPT</strong> for documentation, tests and refactoring",
+      "Developed <strong>Spring Boot</strong> microservices and defined SAP interface contracts for orders and inventory",
     "experience.te.duration": "3 yrs",
-    "experience.te.date": "Jan 2019 – Mar 2022",
-    "experience.te.role": "Web Development Engineer",
+    "experience.te.date": "Feb 2019 – Mar 2022",
+    "experience.te.role": "Software Engineer",
     "experience.te.achievement1":
       "Created a <strong>Full-Stack Angular/Laravel skeleton</strong> to accelerate project startups",
     "experience.te.achievement2":
       "Web & mobile apps: fluid comparison, Air Total Card, interactive digital walls",
     "experience.te.achievement3":
       "<strong>Security audits</strong> and team training on best practices",
-    "experience.al.duration": "1.5 yrs",
+    "experience.al.duration": "1 yr 3 mos",
     "experience.al.date": "Oct 2017 – Jan 2019",
     "experience.al.role": "Full-Stack Developer",
     "experience.al.project": 'European regulatory project "Duty of Advice"',
@@ -117,9 +123,9 @@ const translations = {
     "nav.about": "Profil",
     "nav.experience": "Parcours",
     "nav.projects": "Projets",
-    "hero.badge": "Disponible pour de nouvelles opportunités",
+    "hero.badge": "En mission, ouvert aux échanges",
     "hero.tagline":
-      "Je développe avec l'<em>IA agentique</em> au cœur de mon workflow — <em>Claude Code</em>, <em>Codex CLI</em> et MCP — pour livrer plus vite et avec une meilleure qualité.",
+      "Je pilote le développement du CRM de la <em>BRED</em> avec Angular, Spring Boot et Codex. Chez Saint-Gobain, j’ai réduit la durée des tests Jest de <em>30 à 14 minutes</em>.",
     "hero.stats.years": "ans d'XP",
     "hero.stats.companies": "entreprises",
     "hero.cta.contact": "Me contacter",
@@ -127,9 +133,9 @@ const translations = {
     "hero.scroll": "Scroll",
     "about.title": "À propos",
     "about.intro":
-      "Développeur <strong>Full-Stack Java / Angular</strong> avec plus de 10 ans d'expérience dans le développement d'applications web.",
+      "Développeur freelance spécialisé en <strong>Angular et Java / Spring Boot</strong>, j’ai plus de 10 ans d’expérience dans la banque, la distribution, l’énergie, l’assurance et l’industrie.",
     "about.body":
-      "Après 10 ans à concevoir des solutions full-stack (Spring Boot, Angular) pour Saint-Gobain, TotalEnergies et Allianz, j'ai pivoté vers une approche centrée sur l'<strong>IA agentique</strong> : pair-programming au quotidien avec <strong>Claude Code</strong> et <strong>Codex CLI</strong>, intégration de serveurs MCP et workflow Spec-Driven (spec → plan → tasks → TDD). Les agents IA ne sont plus de simples assistants, mais des collaborateurs à part entière dans le cycle de développement.",
+      "Chez Saint-Gobain, j’ai piloté la migration d’Angular 9 vers 15 sur un ERP utilisé par <strong>15 000 personnes</strong>. Aujourd’hui à la BRED, je formalise les besoins métier avec OpenSpec et j’utilise Codex pour développer, tester et relire le code avant la recette.",
     "about.location": "Localisation",
     "about.education": "Formation",
     "about.educationValue": "Master Expert Info & SI",
@@ -138,30 +144,36 @@ const translations = {
     "skills.title": "Stack technique",
     "skills.methodologies": "Méthodologies",
     "experience.title": "Parcours",
+    "experience.bred.duration": "En cours",
+    "experience.bred.date": "Mai 2026 – Aujourd’hui",
+    "experience.bred.project": "Conception et évolution du CRM d’entreprise",
+    "experience.bred.achievement1": "Pilotage du développement avec OpenAI Codex, des micro-frontends Angular (Native Federation) aux services Java et Spring Boot",
+    "experience.bred.achievement2": "Traduction des besoins métier en spécifications OpenSpec couvrant l’architecture, les contrats d’API, les tâches, les critères d’acceptation et les tests",
+    "experience.bred.achievement3": "Mise en place d’un suivi des exigences jusqu’à la recette. Utilisation de l’IA pour la revue de code, les tests, le déploiement et le diagnostic des erreurs",
     "experience.sg.duration": "3 ans",
-    "experience.sg.date": "Mars 2022 – Mai 2025",
+    "experience.sg.date": "Avril 2022 – Mai 2025",
     "experience.sg.role":
       "Développeur Front-End Angular (70%) / Back-End Java (30%)",
     "experience.sg.project":
       "Projet ERP ATLAS — <strong>15 000 utilisateurs</strong>",
     "experience.sg.achievement1":
-      "Détection et correction de memory leaks via Chrome Profiler, améliorant significativement les performances",
+      "Diagnostic et correction de fuites mémoire avec les outils de profilage de Chrome",
     "experience.sg.achievement2":
       "Optimisation des tests Jest : <strong>30 min → 14 min (-53%)</strong> via instanciation directe des composants",
     "experience.sg.achievement3":
-      "Pilotage migration Angular 9 → 15, modernisation NgRx et Component Store",
+      "Pilotage de la migration d’Angular 9 vers 15 et modernisation de la gestion d’état avec NgRx et ComponentStore",
     "experience.sg.achievement4":
-      "Intégration de <strong>GitHub Copilot / ChatGPT</strong> pour documentation, tests et refactoring",
+      "Développement de microservices <strong>Spring Boot</strong> et définition des contrats d’interface avec SAP pour les commandes et les stocks",
     "experience.te.duration": "3 ans",
-    "experience.te.date": "Janv. 2019 – Mars 2022",
-    "experience.te.role": "Ingénieur Développement Web",
+    "experience.te.date": "Févr. 2019 – Mars 2022",
+    "experience.te.role": "Software Engineer",
     "experience.te.achievement1":
       "Création d'un <strong>skeleton Full-Stack Angular/Laravel</strong> pour accélérer le démarrage des projets",
     "experience.te.achievement2":
       "Apps web & mobile : comparaison fluides, Carte Air Total, murs digitaux interactifs",
     "experience.te.achievement3":
       "<strong>Audits de sécurité</strong> et formation des équipes sur les bonnes pratiques",
-    "experience.al.duration": "1.5 an",
+    "experience.al.duration": "1 an et 3 mois",
     "experience.al.date": "Oct. 2017 – Janv. 2019",
     "experience.al.role": "Développeur Full-Stack",
     "experience.al.project":
