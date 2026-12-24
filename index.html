@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-theme="dusk">
+<html lang="fr">
   <head>
     <!-- Google Analytics 4 -->
     <script
@@ -69,329 +69,190 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600&display=swap"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
   </head>
-  <body>
-    <div id="landscape" aria-hidden="true">
-      <div id="sun"></div>
-      <div id="world"></div>
-      <div class="meteor"></div>
-      <div class="texture"></div>
-    </div>
-    <nav class="bar">
-      <a href="#top" class="logo" aria-label="Salim Omrani" data-go="0">SO<span>✳</span></a>
-      <button data-panel="about"><span data-i18n="book">CV complet</span></button>
-      <button data-go="7"><span data-i18n="skip">Contact</span></button>
-      <button class="lang-toggle" aria-label="Langue / Language"><span class="lang-text">FR</span></button>
-      <button class="motion" aria-pressed="false" aria-label="Pause">Ⅱ</button>
-      <button class="theme-toggle" aria-label="Mode nuit / Night mode" aria-pressed="false">☾</button>
-      <a class="pdf" download href="salim_omrani_cv_final.pdf">CV ↓</a>
-    </nav>
+  <body id="top">
+    <header>
+      <a class="brand" href="#top" aria-label="Salim Omrani">SO<span>.</span></a>
+      <nav>
+        <a href="#projects" data-i18n="projects.title">Projets</a>
+        <a href="#experience" data-i18n="experience.title">Parcours</a>
+        <a href="#skills" data-i18n="skills.title">Stack technique</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="lang-toggle" aria-label="Switch to English" type="button" hidden="" lang="en">EN</button>
+      <a class="pdf" href="salim_omrani_cv_final.pdf" download="Salim-Omrani-CV.pdf">CV PDF ↓</a>
+    </header>
     <main>
-      <section class="scene cover" id="top">
-        <div class="story">
-          <div class="eyebrow"><span data-i18n="overview">10+ ans d’expérience</span> &nbsp; / &nbsp; Saint-Cloud, FR</div>
-          <h1>Salim <em>Omrani</em></h1>
-          <p class="role"><span data-i18n="position">Développeur full-stack senior</span> <b>·</b> Java &amp; Angular</p>
-          <button class="action" data-go="1"><span data-i18n="go">Explorer mon parcours</span> <span>↓</span></button>
+      <div class="hero">
+        <div>
+          <small>Freelance   /   Saint-Cloud, FR</small>
+          <h1>Salim Omrani</h1>
+          <p class="role"><span data-i18n="position">Développeur full-stack senior</span> · Java &amp; Angular</p>
+          <p data-i18n="bio" class="bio">À la BRED, je développe un CRM bancaire avec Angular et Spring Boot. J’utilise OpenSpec et Codex pour passer des besoins métier aux tests automatisés.</p>
+          <div class="actions">
+            <a href="#projects" data-i18n="cta">Voir mes projets ↘</a>
+            <a href="mailto:omrani_salim@outlook.fr" data-i18n="mail">Me contacter ↗</a>
+          </div>
         </div>
-      </section>
-      <section class="scene" id="scene-bred">
-        <div class="story">
-          <div class="eyebrow"><span data-i18n="experience.bred.date">Mai 2026 – Aujourd’hui</span></div>
-          <h2>BRED Banque Populaire</h2>
-          <p class="role">Lead AI Software Engineer</p>
-          <p class="summary"><span data-i18n="spot.bred">Je pilote le développement d’un CRM bancaire avec Angular et Spring Boot, des spécifications OpenSpec aux tests avec Codex.</span></p>
-          <button class="action" data-panel="bred"><span data-i18n="details">Voir la mission</span> <span>↗</span></button>
-        </div>
-      </section>
-      <section class="scene" id="scene-sg">
-        <div class="story">
-          <div class="eyebrow"><span data-i18n="experience.sg.date">Avril 2022 – Mai 2025</span></div>
-          <h2>Saint-Gobain</h2>
-          <p class="role">Angular · Java · ERP ATLAS</p>
-          <p class="summary"><span data-i18n="spot.sg">J’ai piloté la migration Angular 9 → 15 pour 15 000 utilisateurs et réduit la durée des tests Jest de 30 à 14 minutes.</span></p>
-          <button class="action" data-panel="sg"><span data-i18n="details">Voir la mission</span> <span>↗</span></button>
-        </div>
-      </section>
-      <section class="scene" id="scene-te">
-        <div class="story">
-          <div class="eyebrow"><span data-i18n="experience.te.date">Févr. 2019 – Mars 2022</span></div>
-          <h2>TotalEnergies</h2>
-          <p class="role">Software Engineer · Digital Factory</p>
-          <p class="summary"><span data-i18n="spot.te">J’ai créé un socle Angular et Laravel réutilisable et développé un outil de comparaison de fluides pour les équipes métier.</span></p>
-          <button class="action" data-panel="te"><span data-i18n="details">Voir la mission</span> <span>↗</span></button>
-        </div>
-      </section>
-      <section class="scene" id="scene-al">
-        <div class="story">
-          <div class="eyebrow"><span data-i18n="experience.al.date">Oct. 2017 – Janv. 2019</span></div>
-          <h2>Allianz France</h2>
-          <p class="role">Angular · Java · Spring Boot</p>
-          <p class="summary"><span data-i18n="spot.al">J’ai refondu l’application « Devoir de conseil » d’AngularJS vers Angular, puis automatisé les livraisons avec Jenkins.</span></p>
-          <button class="action" data-panel="al"><span data-i18n="details">Voir la mission</span> <span>↗</span></button>
-        </div>
-      </section>
-      <section class="scene" id="scene-ap">
-        <div class="story">
-          <div class="eyebrow"><span data-i18n="experience.ap.date">Oct. 2014 – Sept. 2017</span></div>
-          <h2>Aptiv</h2>
-          <p class="role">Java EE · Laravel · Vue.js</p>
-          <p class="summary"><span data-i18n="spot.ap">J’ai remplacé les suivis papier et Excel par deux applications dédiées à la maintenance industrielle et aux commandes de pièces.</span></p>
-          <button class="action" data-panel="ap"><span data-i18n="details">Voir la mission</span> <span>↗</span></button>
-        </div>
-      </section>
-      <section class="scene" id="scene-projects">
-        <div class="story">
-          <div class="eyebrow">ForgeKit · RAGKit · TruckTrack</div>
-          <h2><span data-i18n="experiments">Projets personnels</span></h2>
-          
-          <p class="summary"><span data-i18n="spot.projects">Du suivi GPS en temps réel à la recherche documentaire avec des modèles locaux, explorez cinq de mes projets personnels.</span></p>
-          <button class="action" data-panel="projects"><span data-i18n="gallery">Voir les projets</span> <span>↗</span></button>
-        </div>
-      </section>
-      <section class="scene" id="scene-contact">
-        <div class="story">
-          <div class="eyebrow">Saint-Cloud · France</div>
-          <h2><span data-i18n="talk">On échange ?</span></h2>
-          
-          <p class="summary"><span data-i18n="spot.contact">En mission, ouvert aux échanges</span></p>
-          <a class="action" href="mailto:omrani_salim@outlook.fr">omrani_salim@outlook.fr ↗</a><a class="phone" href="tel:+33689819431">06 89 81 94 31</a>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <div class="left"><button class="index" aria-haspopup="dialog"><span aria-hidden="true">☰</span> <span data-i18n="chapters">Chapitres</span></button>
-      <button class="tour" aria-pressed="false" aria-label="Lecture automatique / Auto-play">▶ <span data-i18n="tour">Lecture</span></button></div>
-      <div class="rail"><button data-go="0" aria-label="Accueil"><i></i></button><button data-go="1" aria-label="BRED"><i></i></button><button data-go="2" aria-label="Saint-Gobain"><i></i></button><button data-go="3" aria-label="TotalEnergies"><i></i></button><button data-go="4" aria-label="Allianz"><i></i></button><button data-go="5" aria-label="Aptiv"><i></i></button><button data-go="6" aria-label="Projets"><i></i></button><button data-go="7" aria-label="Contact"><i></i></button></div>
-      <div class="controls">
-        <output>01 / 08</output>
-        <button id="prev" aria-label="Précédent / Previous">←</button>
-        <button id="next" aria-label="Suivant / Next">→</button>
+        <aside>
+          <div class="orb" aria-hidden="true">
+            <img src="art/profile.svg" alt="" width="360" height="270">
+          </div>
+          <b data-i18n="overview">Plus de 10 ans d’expérience</b>
+          <p data-i18n="spot.contact">En mission, ouvert aux échanges</p>
+        </aside>
       </div>
-    </footer>
-    <dialog id="directory" aria-label="Chapitres / Chapters">
-      <div class="tools"><span data-i18n="chapters">Chapitres</span><button class="close" aria-label="Fermer / Close">×</button></div>
-      <button data-go="0"><small>01</small> <span data-i18n="begin">Accueil</span> <span>↗</span></button><button data-go="1"><small>02</small> BRED <span>↗</span></button><button data-go="2"><small>03</small> Saint-Gobain <span>↗</span></button><button data-go="3"><small>04</small> TotalEnergies <span>↗</span></button><button data-go="4"><small>05</small> Allianz <span>↗</span></button><button data-go="5"><small>06</small> Aptiv <span>↗</span></button><button data-go="6"><small>07</small> <span data-i18n="work">Projets</span> <span>↗</span></button><button data-go="7"><small>08</small> Contact <span>↗</span></button>
-      <button data-panel="about"><span data-i18n="book">CV complet</span> ↗</button>
-    </dialog>
-    <dialog id="reader" aria-label="Curriculum vitae">
-      <div class="tools">
-        <button data-panel="about"><span data-i18n="book">CV complet</span></button>
-        <button data-panel="skills">Stack</button>
-        <button data-panel="experience"><span data-i18n="jobs">Parcours</span></button>
-        <button data-panel="projects"><span data-i18n="work">Projets</span></button>
-        <button class="close" aria-label="Fermer / Close">×</button>
-      </div>
-      <div class="paper">
-        <div class="byline">Salim Omrani <a download href="salim_omrani_cv_final.pdf">PDF ↓</a></div>
-        <!-- About Section -->
-      <section id="about" class="section section-about">
-        <div class="container">
-          <div class="section-header">
-            <h2 class="section-title" data-i18n="about.title">À propos</h2>
-          </div>
-          <div class="about-grid">
-            <div class="about-intro">
-              <p
-                class="intro-large"
-                data-i18n="about.intro"
-                data-i18n-html="true"
-              >
-                Développeur freelance spécialisé en <strong>Angular et Java / Spring Boot</strong>, j’ai plus de 10 ans d’expérience dans la banque, la distribution, l’énergie, l’assurance et l’industrie.
-              </p>
-              <p
-                class="intro-body"
-                data-i18n="about.body"
-                data-i18n-html="true"
-              >
-                Chez Saint-Gobain, j’ai piloté la migration d’Angular 9 vers 15 sur un ERP utilisé par <strong>15 000 personnes</strong>. Aujourd’hui à la BRED, je formalise les besoins métier avec OpenSpec et j’utilise Codex pour développer, tester et relire le code avant la recette.
-              </p>
+      <section id="projects">
+        <h2 class="section-title" data-i18n="projects.title">Projets</h2>
+        <div class="projects-grid">
+          <article class="project-card project-featured">
+            <div class="art">
+              <img src="art/forgekit.svg" alt="" width="360" height="180">
             </div>
-            <div class="about-details">
-              <div class="detail-card">
-                <div class="detail-icon">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                  >
-                    <path
-                      d="M12 21c-4.97 0-9-2.686-9-6v-3c0-3.314 4.03-6 9-6s9 2.686 9 6v3c0 3.314-4.03 6-9 6z"
-                    />
-                    <path
-                      d="M12 12c4.97 0 9-2.686 9-6S16.97 0 12 0 3 2.686 3 6s4.03 6 9 6z"
-                    />
-                  </svg>
+            <div class="project-info">
+              <span class="project-date" data-i18n="projects.forgekit.date">Fév 2026</span>
+              <h3 class="project-title" id="project-forgekit">ForgeKit</h3>
+              <p class="project-desc" data-i18n="projects.forgekit.desc">Une commande pour créer un projet avec Spring Boot ou FastAPI côté serveur et Angular ou React côté client.</p>
+              <details>
+                <summary data-i18n="features">Détails techniques</summary>
+                <ul class="project-features">
+                  <li data-i18n="projects.forgekit.feature1">Multi-backend : Spring Boot (Java 21) ou FastAPI (Python 3.12)</li>
+                  <li data-i18n="projects.forgekit.feature2">Multi-frontend : Angular 19 (NgRx SignalStore) ou React 19 (Vite + Tailwind CSS v4)</li>
+                  <li data-i18n="projects.forgekit.feature3">Auth JWT, CI/CD GitHub Actions, Docker Compose intégrés</li>
+                  <li data-i18n="projects.forgekit.feature4">Intégration Claude Code + workflow Speckit (spec → plan → tasks → TDD)</li>
+                </ul>
+                <div class="project-stack">
+                  <span>TypeScript</span>
+                  <span>Spring Boot</span>
+                  <span>FastAPI</span>
+                  <span>Angular</span>
+                  <span>React</span>
+                  <span>Vite</span>
+                  <span>CLI</span>
                 </div>
-                <span class="detail-label" data-i18n="about.location"
-                  >Localisation</span
-                >
-                <span class="detail-value">Saint-Cloud, France</span>
-              </div>
-              <div class="detail-card">
-                <div class="detail-icon">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                  >
-                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                  </svg>
+              </details>
+              <a href="https://github.com/salimomrani/forgekit" target="_blank" rel="noopener" class="project-link" aria-describedby="project-forgekit"><span data-i18n="projects.viewGithub">Voir sur GitHub</span><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"></path></svg></a>
+            </div>
+          </article>
+          <article class="project-card project-featured">
+            <div class="art">
+              <img src="art/ragkit.svg" alt="" width="360" height="180">
+            </div>
+            <div class="project-info">
+              <span class="project-date" data-i18n="projects.ragkit.date">Fév 2026</span>
+              <h3 class="project-title" id="project-ragkit">RAGKit</h3>
+              <p class="project-desc" data-i18n="projects.ragkit.desc">Une interface Angular pour interroger ses documents en local avec FastAPI, ChromaDB et Ollama.</p>
+              <details>
+                <summary data-i18n="features">Détails techniques</summary>
+                <ul class="project-features">
+                  <li data-i18n="projects.ragkit.feature1">FastAPI + LangChain pour le pipeline RAG</li>
+                  <li data-i18n="projects.ragkit.feature2">ChromaDB pour le stockage vectoriel</li>
+                  <li data-i18n="projects.ragkit.feature3">Ollama pour l'inférence LLM en local</li>
+                  <li data-i18n="projects.ragkit.feature4">Frontend Angular 21 avec interface conversationnelle</li>
+                </ul>
+                <div class="project-stack">
+                  <span>FastAPI</span>
+                  <span>LangChain</span>
+                  <span>ChromaDB</span>
+                  <span>Ollama</span>
+                  <span>PostgreSQL</span>
+                  <span>Angular</span>
                 </div>
-                <span class="detail-label" data-i18n="about.education"
-                  >Formation</span
-                >
-                <span class="detail-value" data-i18n="about.educationValue"
-                  >Master Expert Info & SI<br />Licence Pro Info Ind.</span
-                >
-              </div>
-              <div class="detail-card">
-                <div class="detail-icon">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <path
-                      d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
-                    />
-                  </svg>
+              </details>
+              <a href="https://github.com/salimomrani/ragkit" target="_blank" rel="noopener" class="project-link" aria-describedby="project-ragkit"><span data-i18n="projects.viewGithub">Voir sur GitHub</span><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"></path></svg></a>
+            </div>
+          </article>
+          <article class="project-card project-featured">
+            <div class="art">
+              <img src="art/hr-assistant.svg" alt="" width="360" height="180">
+            </div>
+            <div class="project-info">
+              <span class="project-date" data-i18n="projects.hra.date">Fév 2026</span>
+              <h3 class="project-title" id="project-hr">HR Assistant RAG</h3>
+              <p class="project-desc" data-i18n="projects.hra.desc">Un assistant qui recherche les réponses aux questions RH dans les documents internes avec Spring AI et pgvector.</p>
+              <details>
+                <summary data-i18n="features">Détails techniques</summary>
+                <ul class="project-features">
+                  <li data-i18n="projects.hra.feature1">Spring AI + Ollama pour la génération augmentée</li>
+                  <li data-i18n="projects.hra.feature2">Frontend Angular 21 avec interface conversationnelle</li>
+                  <li data-i18n="projects.hra.feature3">pgvector pour le stockage d'embeddings</li>
+                  <li data-i18n="projects.hra.feature4">Cache Redis pour les performances</li>
+                </ul>
+                <div class="project-stack">
+                  <span>Spring Boot</span>
+                  <span>Spring AI</span>
+                  <span>Angular</span>
+                  <span>pgvector</span>
+                  <span>Redis</span>
                 </div>
-                <span class="detail-label" data-i18n="about.languages"
-                  >Langues</span
-                >
-                <span class="detail-value" data-i18n="about.languagesValue"
-                  >FR natif • EN pro (TOEIC 885)</span
-                >
+              </details>
+              <a href="https://github.com/salimomrani/hr-assistant-rag" target="_blank" rel="noopener" class="project-link" aria-describedby="project-hr"><span data-i18n="projects.viewGithub">Voir sur GitHub</span><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"></path></svg></a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-info">
+              <span class="project-date" data-i18n="projects.truck.date">Déc 2025</span>
+              <h3 class="project-title" id="project-trucktrack">TruckTrack</h3>
+              <p class="project-desc" data-i18n="projects.truck.desc">Système de Tracking GPS temps réel avec architecture microservices</p>
+              <details>
+                <summary data-i18n="features">Détails techniques</summary>
+                <ul class="project-features">
+                  <li data-i18n="projects.truck.feature1">5 microservices event-driven (Kafka)</li>
+                  <li data-i18n="projects.truck.feature2">Carte interactive WebSocket + OSRM</li>
+                  <li data-i18n="projects.truck.feature3">App mobile React Native</li>
+                  <li data-i18n="projects.truck.feature4">Infrastructure Terraform + K8s AWS</li>
+                </ul>
+                <div class="project-stack">
+                  <span>Java 21</span>
+                  <span>Spring Boot</span>
+                  <span>Angular</span>
+                  <span>Kafka</span>
+                  <span>K8s</span>
+                </div>
+              </details>
+              <a href="https://github.com/salimomrani/trucktrack" target="_blank" rel="noopener" class="project-link" aria-describedby="project-trucktrack"><span data-i18n="projects.viewGithub">Voir sur GitHub</span><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"></path></svg></a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-info">
+              <span class="project-date" data-i18n="projects.blog.date">Nov 2025</span>
+              <h3 class="project-title" data-i18n="projects.blog.title">Blog Technique</h3>
+              <p class="project-desc" data-i18n="projects.blog.desc" data-i18n-html="true">Full-Stack moderne déployé sur <strong>Kubernetes (EKS)</strong></p>
+              <details>
+                <summary data-i18n="features">Détails techniques</summary>
+                <ul class="project-features">
+                  <li>Angular 20 + Spring Boot 3.5 + PostgreSQL</li>
+                  <li data-i18n="projects.blog.feature2">CI/CD complète : GitLab CI, Docker Buildx, kOps</li>
+                  <li data-i18n="projects.blog.feature3">Infrastructure as Code sur AWS EKS</li>
+                </ul>
+                <div class="project-stack">
+                  <span>Angular 20</span>
+                  <span>Spring Boot</span>
+                  <span>EKS</span>
+                  <span>GitLab CI</span>
+                </div>
+              </details>
+              <div class="project-links">
+                <a href="https://github.com/salimomrani/blog" target="_blank" rel="noopener" class="project-link"><span>Frontend</span><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"></path></svg></a>
+                <a href="https://gitlab.com/salimomrani1/backend" target="_blank" rel="noopener" class="project-link"><span>Backend</span><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"></path></svg></a>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </section>
-      <!-- Skills Section -->
-      <section id="skills" class="section section-skills">
-        <div class="container">
-          <div class="section-header">
-            <h2 class="section-title" data-i18n="skills.title">
-              Stack technique
-            </h2>
-          </div>
-          <div class="skills-grid">
-            <div class="skill-card" data-category="backend">
-              <div class="skill-header">
-                <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L2 12l6 7m8-14 6 7-6 7M14 3l-4 18"/></svg>
-                <h3>Backend</h3>
-              </div>
-              <div class="skill-tags">
-                <span class="tag tag-primary">Java 8-21</span>
-                <span class="tag">Java EE</span>
-                <span class="tag tag-primary">Spring Boot 3</span>
-                <span class="tag">Micro-services</span>
-                <span class="tag">Spring Cloud</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">Hibernate/JPA</span>
-                <span class="tag">PHP/Laravel</span>
-                <span class="tag tag-primary">FastAPI</span>
-                <span class="tag">Python 3.12</span>
-              </div>
-            </div>
-            <div class="skill-card" data-category="frontend">
-              <div class="skill-header">
-                <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M8 9v11"/></svg>
-                <h3>Frontend</h3>
-              </div>
-              <div class="skill-tags">
-                <span class="tag tag-primary">Angular 5→21</span>
-                <span class="tag tag-primary">NgRx & Signals</span>
-                <span class="tag tag-primary">RxJS</span>
-                <span class="tag">VueJS</span>
-                <span class="tag">Performance</span>
-              </div>
-            </div>
-            <div class="skill-card" data-category="devops">
-              <div class="skill-header">
-                <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17a4 4 0 0 1 0-8 6 6 0 0 1 12 0 4 4 0 0 1 0 8H6z"/></svg>
-                <h3>DevOps & Cloud</h3>
-              </div>
-              <div class="skill-tags">
-                <span class="tag tag-primary">Docker</span>
-                <span class="tag tag-primary">Kubernetes</span>
-                <span class="tag">AWS</span>
-                <span class="tag">Azure DevOps</span>
-                <span class="tag">Jenkins</span>
-                <span class="tag">GitLab CI</span>
-                <span class="tag">Terraform</span>
-                <span class="tag">SonarQube</span>
-              </div>
-            </div>
-            <div class="skill-card" data-category="ai">
-              <div class="skill-header">
-                <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q12 12 2 12Q12 12 12 22Q12 12 22 12Q12 12 12 2z"/></svg>
-                <h3>IA & LLM</h3>
-              </div>
-              <div class="skill-tags">
-                <span class="tag tag-primary">Claude Code</span>
-                <span class="tag tag-primary">Codex CLI</span>
-                <span class="tag tag-primary">Spring AI</span>
-                <span class="tag">RAG</span>
-                <span class="tag">LLM</span>
-                <span class="tag">MCP</span>
-                <span class="tag">Embedding</span>
-                <span class="tag">Guardrail</span>
-                <span class="tag">VectorStore</span>
-              </div>
-            </div>
-            <div class="skill-card" data-category="soft">
-              <div class="skill-header">
-                <svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
-                <h3 data-i18n="skills.methodologies">Méthodologies</h3>
-              </div>
-              <div class="skill-tags">
-                <span class="tag">Agile / Scrum</span>
-                <span class="tag">Spec-Driven Development</span>
-                <span class="tag">Pair Programming</span>
-                <span class="tag">Clean Architecture</span>
-                <span class="tag">Code Review</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Experience Section -->
-      <section id="experience" class="section section-experience">
-        <div class="container">
-          <div class="section-header">
-            <h2 class="section-title" data-i18n="experience.title">Parcours</h2>
-          </div>
-          <div class="experience-list">
-            <article id="bred" class="exp-card" data-sector="finance">
-              <div class="exp-period">
-                <span class="exp-year">2026</span>
-                <span class="exp-duration" data-i18n="experience.bred.duration">En cours</span>
-              </div>
-              <div class="exp-content">
-                <div class="exp-header">
-                  <h3 class="exp-company">BRED Banque Populaire</h3>
-                  <span class="exp-date" data-i18n="experience.bred.date">Mai 2026 – Aujourd’hui</span>
-                </div>
-                <p class="exp-role">Lead AI Software Engineer</p>
+      <section id="experience">
+        <h2 class="section-title" data-i18n="experience.title">Parcours</h2>
+        <div class="experience-list">
+          <article id="bred" class="exp-card">
+            <span class="exp-date" data-i18n="experience.bred.date">Mai 2026 – Aujourd’hui</span>
+            <div class="exp-content">
+              <h3 class="exp-company">BRED Banque Populaire</h3>
+              <p class="exp-role">Lead AI Software Engineer</p>
+              <p class="lead" data-i18n="spot.bred">Je pilote le développement des micro-frontends Angular et des services Java. Avec l’équipe, je définis les contrats d’API et les critères de recette.</p>
+              <details>
+                <summary data-i18n="more">Détails de la mission</summary>
                 <p class="exp-project" data-i18n="experience.bred.project">Conception et évolution du CRM d’entreprise</p>
                 <ul class="exp-achievements">
                   <li data-i18n="experience.bred.achievement1">Pilotage du développement avec OpenAI Codex, des micro-frontends Angular (Native Federation) aux services Java et Spring Boot</li>
@@ -413,53 +274,23 @@
                   <span>Nexus</span>
                   <span>Splunk</span>
                 </div>
-              </div>
-            </article>
-            <article id="sg" class="exp-card" data-sector="construction">
-              <div class="exp-period">
-                <span class="exp-year">2022</span>
-                <span class="exp-duration" data-i18n="experience.sg.duration"
-                  >3 ans</span
-                >
-              </div>
-              <div class="exp-content">
-                <div class="exp-header">
-                  <h3 class="exp-company">Saint-Gobain</h3>
-                  <span class="exp-date" data-i18n="experience.sg.date"
-                    >Avril 2022 – Mai 2025</span
-                  >
-                </div>
-                <p class="exp-role" data-i18n="experience.sg.role">
-                  Développeur Front-End Angular (70%) / Back-End Java (30%)
-                </p>
-                <p
-                  class="exp-project"
-                  data-i18n="experience.sg.project"
-                  data-i18n-html="true"
-                >
-                  Projet ERP ATLAS — <strong>15 000 utilisateurs</strong>
-                </p>
+              </details>
+            </div>
+          </article>
+          <article id="sg" class="exp-card">
+            <span class="exp-date" data-i18n="experience.sg.date">Avril 2022 – Mai 2025</span>
+            <div class="exp-content">
+              <h3 class="exp-company">Saint-Gobain</h3>
+              <p class="exp-role" data-i18n="experience.sg.role">Développeur full-stack Angular et Java</p>
+              <p class="lead" data-i18n="spot.sg">J’ai piloté la migration Angular 9 → 15 pour 15 000 utilisateurs et réduit la durée des tests Jest de 30 à 14 minutes.</p>
+              <details>
+                <summary data-i18n="more">Détails de la mission</summary>
+                <p class="exp-project" data-i18n="experience.sg.project" data-i18n-html="true">Projet ERP ATLAS — <strong>15 000 utilisateurs</strong></p>
                 <ul class="exp-achievements">
-                  <li data-i18n="experience.sg.achievement1">
-                    Diagnostic et correction de fuites mémoire avec les outils de profilage de Chrome
-                  </li>
-                  <li
-                    data-i18n="experience.sg.achievement2"
-                    data-i18n-html="true"
-                  >
-                    Optimisation des tests Jest :
-                    <strong>30 min → 14 min (-53%)</strong> via instanciation
-                    directe des composants
-                  </li>
-                  <li data-i18n="experience.sg.achievement3">
-                    Pilotage de la migration d’Angular 9 vers 15 et modernisation de la gestion d’état avec NgRx et ComponentStore
-                  </li>
-                  <li
-                    data-i18n="experience.sg.achievement4"
-                    data-i18n-html="true"
-                  >
-                    Développement de microservices <strong>Spring Boot</strong> et définition des contrats d’interface avec SAP pour les commandes et les stocks
-                  </li>
+                  <li data-i18n="experience.sg.achievement1">Diagnostic et correction de fuites mémoire avec les outils de profilage de Chrome</li>
+                  <li data-i18n="experience.sg.achievement2" data-i18n-html="true">Optimisation des tests Jest : <strong>30 min → 14 min (-53%)</strong> via instanciation directe des composants</li>
+                  <li data-i18n="experience.sg.achievement3">Pilotage de la migration d’Angular 9 vers 15 et modernisation de la gestion d’état avec NgRx et ComponentStore</li>
+                  <li data-i18n="experience.sg.achievement4" data-i18n-html="true">Développement de microservices <strong>Spring Boot</strong> et définition des contrats d’interface avec SAP pour les commandes et les stocks</li>
                 </ul>
                 <div class="exp-stack">
                   <span>Java 17</span>
@@ -469,46 +300,22 @@
                   <span>Spring Boot</span>
                   <span>SAP</span>
                 </div>
-              </div>
-            </article>
-            <article id="te" class="exp-card" data-sector="energy">
-              <div class="exp-period">
-                <span class="exp-year">2019</span>
-                <span class="exp-duration" data-i18n="experience.te.duration"
-                  >3 ans</span
-                >
-              </div>
-              <div class="exp-content">
-                <div class="exp-header">
-                  <h3 class="exp-company">TotalEnergies</h3>
-                  <span class="exp-date" data-i18n="experience.te.date"
-                    >Févr. 2019 – Mars 2022</span
-                  >
-                </div>
-                <p class="exp-role" data-i18n="experience.te.role">
-                  Software Engineer
-                </p>
+              </details>
+            </div>
+          </article>
+          <article id="te" class="exp-card">
+            <span class="exp-date" data-i18n="experience.te.date">Févr. 2019 – Mars 2022</span>
+            <div class="exp-content">
+              <h3 class="exp-company">TotalEnergies</h3>
+              <p class="exp-role" data-i18n="experience.te.role">Software Engineer</p>
+              <p class="lead" data-i18n="spot.te">J’ai créé un socle Angular et Laravel réutilisable et développé un outil de comparaison de fluides pour les équipes métier.</p>
+              <details>
+                <summary data-i18n="more">Détails de la mission</summary>
                 <p class="exp-project">Digital Factory</p>
                 <ul class="exp-achievements">
-                  <li
-                    data-i18n="experience.te.achievement1"
-                    data-i18n-html="true"
-                  >
-                    Création d'un
-                    <strong>skeleton Full-Stack Angular/Laravel</strong> pour
-                    accélérer le démarrage des projets
-                  </li>
-                  <li data-i18n="experience.te.achievement2">
-                    Apps web & mobile : comparaison fluides, Carte Air Total,
-                    murs digitaux interactifs
-                  </li>
-                  <li
-                    data-i18n="experience.te.achievement3"
-                    data-i18n-html="true"
-                  >
-                    <strong>Audits de sécurité</strong> et formation des équipes
-                    sur les bonnes pratiques
-                  </li>
+                  <li data-i18n="experience.te.achievement1" data-i18n-html="true">Création d'un <strong>skeleton Full-Stack Angular/Laravel</strong> pour accélérer le démarrage des projets</li>
+                  <li data-i18n="experience.te.achievement2">Apps web &amp; mobile : comparaison fluides, Carte Air Total, murs digitaux interactifs</li>
+                  <li data-i18n="experience.te.achievement3" data-i18n-html="true"><strong>Audits de sécurité</strong> et formation des équipes sur les bonnes pratiques</li>
                 </ul>
                 <div class="exp-stack">
                   <span>Angular 13</span>
@@ -516,42 +323,22 @@
                   <span>Spring Boot</span>
                   <span>Mobile</span>
                 </div>
-              </div>
-            </article>
-            <article id="al" class="exp-card" data-sector="finance">
-              <div class="exp-period">
-                <span class="exp-year">2017</span>
-                <span class="exp-duration" data-i18n="experience.al.duration"
-                  >1 an et 3 mois</span
-                >
-              </div>
-              <div class="exp-content">
-                <div class="exp-header">
-                  <h3 class="exp-company">Allianz France</h3>
-                  <span class="exp-date" data-i18n="experience.al.date"
-                    >Oct. 2017 – Janv. 2019</span
-                  >
-                </div>
-                <p class="exp-role" data-i18n="experience.al.role">
-                  Développeur Full-Stack
-                </p>
-                <p class="exp-project" data-i18n="experience.al.project">
-                  Projet réglementaire européen "Devoir de Conseil"
-                </p>
+              </details>
+            </div>
+          </article>
+          <article id="al" class="exp-card">
+            <span class="exp-date" data-i18n="experience.al.date">Oct. 2017 – Janv. 2019</span>
+            <div class="exp-content">
+              <h3 class="exp-company">Allianz France</h3>
+              <p class="exp-role" data-i18n="experience.al.role">Développeur Full-Stack</p>
+              <p class="lead" data-i18n="spot.al">J’ai refondu l’application « Devoir de conseil » d’AngularJS vers Angular, puis automatisé les livraisons avec Jenkins.</p>
+              <details>
+                <summary data-i18n="more">Détails de la mission</summary>
+                <p class="exp-project" data-i18n="experience.al.project">Projet réglementaire européen "Devoir de Conseil"</p>
                 <ul class="exp-achievements">
-                  <li
-                    data-i18n="experience.al.achievement1"
-                    data-i18n-html="true"
-                  >
-                    <strong>Mise en place de l'architecture</strong> Angular 5 →
-                    7 from scratch
-                  </li>
-                  <li data-i18n="experience.al.achievement2">
-                    Refonte complète depuis AngularJS, nouvelles fonctionnalités
-                  </li>
-                  <li data-i18n="experience.al.achievement3">
-                    CI/CD Jenkins, revues de code et sprints Agile
-                  </li>
+                  <li data-i18n="experience.al.achievement1" data-i18n-html="true"><strong>Mise en place de l'architecture</strong> Angular 5 → 7 from scratch</li>
+                  <li data-i18n="experience.al.achievement2">Refonte complète depuis AngularJS, nouvelles fonctionnalités</li>
+                  <li data-i18n="experience.al.achievement3">CI/CD Jenkins, revues de code et sprints Agile</li>
                 </ul>
                 <div class="exp-stack">
                   <span>Java 8</span>
@@ -559,38 +346,22 @@
                   <span>Angular 7</span>
                   <span>Jenkins</span>
                 </div>
-              </div>
-            </article>
-            <article id="ap" class="exp-card" data-sector="automotive">
-              <div class="exp-period">
-                <span class="exp-year">2014</span>
-                <span class="exp-duration" data-i18n="experience.ap.duration"
-                  >3 ans</span
-                >
-              </div>
-              <div class="exp-content">
-                <div class="exp-header">
-                  <h3 class="exp-company">Aptiv</h3>
-                  <span class="exp-date" data-i18n="experience.ap.date"
-                    >Oct. 2014 – Sept. 2017</span
-                  >
-                </div>
-                <p class="exp-role" data-i18n="experience.ap.role">
-                  Développeur Full-Stack
-                </p>
-                <p class="exp-project" data-i18n="experience.ap.project">
-                  Applications de gestion industrielle
-                </p>
+              </details>
+            </div>
+          </article>
+          <article id="ap" class="exp-card">
+            <span class="exp-date" data-i18n="experience.ap.date">Oct. 2014 – Sept. 2017</span>
+            <div class="exp-content">
+              <h3 class="exp-company">Aptiv</h3>
+              <p class="exp-role" data-i18n="experience.ap.role">Développeur Full-Stack</p>
+              <p class="lead" data-i18n="spot.ap">J’ai remplacé les suivis papier et Excel par deux applications dédiées à la maintenance industrielle et aux commandes de pièces.</p>
+              <details>
+                <summary data-i18n="more">Détails de la mission</summary>
+                <p class="exp-project" data-i18n="experience.ap.project">Applications de gestion industrielle</p>
                 <ul class="exp-achievements">
-                  <li data-i18n="experience.ap.achievement1">
-                    App gestion commandes pièces détachées (PHP/Laravel/VueJS)
-                  </li>
-                  <li data-i18n="experience.ap.achievement2">
-                    App maintenance industrielle (Java EE/PrimeFaces)
-                  </li>
-                  <li data-i18n="experience.ap.achievement3">
-                    Rédaction cahier des charges, formation utilisateurs
-                  </li>
+                  <li data-i18n="experience.ap.achievement1">App gestion commandes pièces détachées (PHP/Laravel/VueJS)</li>
+                  <li data-i18n="experience.ap.achievement2">App maintenance industrielle (Java EE/PrimeFaces)</li>
+                  <li data-i18n="experience.ap.achievement3">Rédaction cahier des charges, formation utilisateurs</li>
                 </ul>
                 <div class="exp-stack">
                   <span>Java EE</span>
@@ -599,358 +370,109 @@
                   <span>VueJS</span>
                   <span>SQL Server</span>
                 </div>
-              </div>
-            </article>
-          </div>
+              </details>
+            </div>
+          </article>
         </div>
       </section>
-      <!-- Projects Section -->
-      <section id="projects" class="section section-projects">
-        <div class="container">
-          <div class="section-header">
-            <h2 class="section-title" data-i18n="projects.title">Projets</h2>
+      <section id="skills">
+        <h2 class="section-title" data-i18n="skills.title">Stack technique</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Backend</h3>
+            <div class="skill-tags">
+              <span class="tag tag-primary">Java 8-21</span>
+              <span class="tag">Java EE</span>
+              <span class="tag tag-primary">Spring Boot 3</span>
+              <span class="tag">Micro-services</span>
+              <span class="tag">Spring Cloud</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Hibernate/JPA</span>
+              <span class="tag">PHP/Laravel</span>
+              <span class="tag tag-primary">FastAPI</span>
+              <span class="tag">Python 3.12</span>
+            </div>
           </div>
-          <div class="projects-grid">
-            <article class="project-card project-featured">
-              <div class="project-info">
-                <span class="project-date" data-i18n="projects.forgekit.date"
-                  >Fév 2026</span
-                >
-                <h3 class="project-title">ForgeKit</h3>
-                <p
-                  class="project-desc"
-                  data-i18n="projects.forgekit.desc"
-                  data-i18n-html="true"
-                >
-                  CLI de scaffolding full-stack — un projet production-ready en
-                  une commande (<strong
-                    >Spring Boot, FastAPI, Angular, React</strong
-                  >).
-                </p>
-                <ul class="project-features">
-                  <li data-i18n="projects.forgekit.feature1">
-                    Multi-backend : Spring Boot (Java 21) ou FastAPI (Python
-                    3.12)
-                  </li>
-                  <li data-i18n="projects.forgekit.feature2">
-                    Multi-frontend : Angular 19 (NgRx SignalStore) ou React 19
-                    (Vite + Tailwind CSS v4)
-                  </li>
-                  <li data-i18n="projects.forgekit.feature3">
-                    Auth JWT, CI/CD GitHub Actions, Docker Compose intégrés
-                  </li>
-                  <li data-i18n="projects.forgekit.feature4">
-                    Intégration Claude Code + workflow Speckit (spec → plan →
-                    tasks → TDD)
-                  </li>
-                </ul>
-                <div class="project-stack">
-                  <span>TypeScript</span>
-                  <span>Spring Boot</span>
-                  <span>FastAPI</span>
-                  <span>Angular</span>
-                  <span>React</span>
-                  <span>Vite</span>
-                  <span>CLI</span>
-                </div>
-                <a
-                  href="https://github.com/salimomrani/forgekit"
-                  target="_blank" rel="noopener"
-                  class="project-link"
-                >
-                  <span data-i18n="projects.viewGithub">Voir sur GitHub</span>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M7 17L17 7M17 7H7M17 7V17" />
-                  </svg>
-                </a>
-              </div>
-            </article>
-            <article class="project-card project-featured">
-              <div class="project-info">
-                <span class="project-date" data-i18n="projects.hra.date"
-                  >Fév 2026</span
-                >
-                <h3 class="project-title">HR Assistant RAG</h3>
-                <p
-                  class="project-desc"
-                  data-i18n="projects.hra.desc"
-                  data-i18n-html="true"
-                >
-                  Assistant RH intelligent propulsé par
-                  <strong>RAG</strong> (Retrieval-Augmented Generation)
-                </p>
-                <ul class="project-features">
-                  <li data-i18n="projects.hra.feature1">
-                    Spring AI + Ollama pour la génération augmentée
-                  </li>
-                  <li data-i18n="projects.hra.feature2">
-                    Frontend Angular 21 avec interface conversationnelle
-                  </li>
-                  <li data-i18n="projects.hra.feature3">
-                    pgvector pour le stockage d'embeddings
-                  </li>
-                  <li data-i18n="projects.hra.feature4">
-                    Cache Redis pour les performances
-                  </li>
-                </ul>
-                <div class="project-stack">
-                  <span>Spring Boot</span>
-                  <span>Spring AI</span>
-                  <span>Angular</span>
-                  <span>pgvector</span>
-                  <span>Redis</span>
-                </div>
-                <a
-                  href="https://github.com/salimomrani/hr-assistant-rag"
-                  target="_blank" rel="noopener"
-                  class="project-link"
-                >
-                  <span data-i18n="projects.viewGithub">Voir sur GitHub</span>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M7 17L17 7M17 7H7M17 7V17" />
-                  </svg>
-                </a>
-              </div>
-            </article>
-            <article class="project-card project-featured">
-              <div class="project-info">
-                <span class="project-date" data-i18n="projects.ragkit.date"
-                  >Fév 2026</span
-                >
-                <h3 class="project-title">RAGKit</h3>
-                <p
-                  class="project-desc"
-                  data-i18n="projects.ragkit.desc"
-                  data-i18n-html="true"
-                >
-                  API <strong>RAG</strong> + UI Angular — pipeline de génération
-                  augmentée modulaire et local-first
-                </p>
-                <ul class="project-features">
-                  <li data-i18n="projects.ragkit.feature1">
-                    FastAPI + LangChain pour le pipeline RAG
-                  </li>
-                  <li data-i18n="projects.ragkit.feature2">
-                    ChromaDB pour le stockage vectoriel
-                  </li>
-                  <li data-i18n="projects.ragkit.feature3">
-                    Ollama pour l'inférence LLM en local
-                  </li>
-                  <li data-i18n="projects.ragkit.feature4">
-                    Frontend Angular 21 avec interface conversationnelle
-                  </li>
-                </ul>
-                <div class="project-stack">
-                  <span>FastAPI</span>
-                  <span>LangChain</span>
-                  <span>ChromaDB</span>
-                  <span>Ollama</span>
-                  <span>PostgreSQL</span>
-                  <span>Angular</span>
-                </div>
-                <a
-                  href="https://github.com/salimomrani/ragkit"
-                  target="_blank" rel="noopener"
-                  class="project-link"
-                >
-                  <span data-i18n="projects.viewGithub">Voir sur GitHub</span>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M7 17L17 7M17 7H7M17 7V17" />
-                  </svg>
-                </a>
-              </div>
-            </article>
-            <article class="project-card">
-              <div class="project-info">
-                <span class="project-date" data-i18n="projects.truck.date"
-                  >Déc 2025</span
-                >
-                <h3 class="project-title">TruckTrack</h3>
-                <p class="project-desc" data-i18n="projects.truck.desc">
-                  Système de Tracking GPS temps réel avec architecture
-                  microservices
-                </p>
-                <ul class="project-features">
-                  <li data-i18n="projects.truck.feature1">
-                    5 microservices event-driven (Kafka)
-                  </li>
-                  <li data-i18n="projects.truck.feature2">
-                    Carte interactive WebSocket + OSRM
-                  </li>
-                  <li data-i18n="projects.truck.feature3">
-                    App mobile React Native
-                  </li>
-                  <li data-i18n="projects.truck.feature4">
-                    Infrastructure Terraform + K8s AWS
-                  </li>
-                </ul>
-                <div class="project-stack">
-                  <span>Java 21</span>
-                  <span>Spring Boot</span>
-                  <span>Angular</span>
-                  <span>Kafka</span>
-                  <span>K8s</span>
-                </div>
-                <a
-                  href="https://github.com/salimomrani/trucktrack"
-                  target="_blank" rel="noopener"
-                  class="project-link"
-                >
-                  <span data-i18n="projects.viewGithub">Voir sur GitHub</span>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M7 17L17 7M17 7H7M17 7V17" />
-                  </svg>
-                </a>
-              </div>
-            </article>
-            <article class="project-card">
-              <div class="project-info">
-                <span class="project-date" data-i18n="projects.blog.date"
-                  >Nov 2025</span
-                >
-                <h3 class="project-title" data-i18n="projects.blog.title">
-                  Blog Technique
-                </h3>
-                <p
-                  class="project-desc"
-                  data-i18n="projects.blog.desc"
-                  data-i18n-html="true"
-                >
-                  Full-Stack moderne déployé sur
-                  <strong>Kubernetes (EKS)</strong>
-                </p>
-                <ul class="project-features">
-                  <li>Angular 20 + Spring Boot 3.5 + PostgreSQL</li>
-                  <li data-i18n="projects.blog.feature2">
-                    CI/CD complète : GitLab CI, Docker Buildx, kOps
-                  </li>
-                  <li data-i18n="projects.blog.feature3">
-                    Infrastructure as Code sur AWS EKS
-                  </li>
-                </ul>
-                <div class="project-stack">
-                  <span>Angular 20</span>
-                  <span>Spring Boot</span>
-                  <span>EKS</span>
-                  <span>GitLab CI</span>
-                </div>
-                <div class="project-links">
-                  <a
-                    href="https://github.com/salimomrani/blog"
-                    target="_blank" rel="noopener"
-                    class="project-link"
-                  >
-                    <span>Frontend</span>
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                    >
-                      <path d="M7 17L17 7M17 7H7M17 7V17" />
-                    </svg>
-                  </a>
-                  <a
-                    href="https://gitlab.com/salimomrani1/backend"
-                    target="_blank" rel="noopener"
-                    class="project-link"
-                  >
-                    <span>Backend</span>
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                    >
-                      <path d="M7 17L17 7M17 7H7M17 7V17" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </article>
+          <div class="skill-card">
+            <h3>Frontend</h3>
+            <div class="skill-tags">
+              <span class="tag tag-primary">Angular 5→21</span>
+              <span class="tag tag-primary">NgRx &amp; Signals</span>
+              <span class="tag tag-primary">RxJS</span>
+              <span class="tag">VueJS</span>
+              <span class="tag">Performance</span>
+            </div>
           </div>
-        </div>
-      </section>
-      <!-- Contact Section -->
-      <section id="contact" class="section section-contact">
-        <div class="container">
-          <div class="section-header">
-            <h2 class="section-title">Contact</h2>
+          <div class="skill-card">
+            <h3>DevOps &amp; Cloud</h3>
+            <div class="skill-tags">
+              <span class="tag tag-primary">Docker</span>
+              <span class="tag tag-primary">Kubernetes</span>
+              <span class="tag">AWS</span>
+              <span class="tag">Azure DevOps</span>
+              <span class="tag">Jenkins</span>
+              <span class="tag">GitLab CI</span>
+              <span class="tag">Terraform</span>
+              <span class="tag">SonarQube</span>
+            </div>
           </div>
-          <div class="contact-content">
-            <p class="contact-intro" data-i18n="contact.intro">
-              Parlons de votre projet.
-            </p>
-            <div class="contact-info">
-              <a href="mailto:omrani_salim@outlook.fr" class="contact-link">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="M22 6L12 13 2 6" />
-                </svg>
-                omrani_salim@outlook.fr
-              </a>
-              <a href="tel:+33689819431" class="contact-link">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <path
-                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-                  />
-                </svg>
-                06 89 81 94 31
-              </a>
-              <a
-                href="https://github.com/salimomrani"
-                target="_blank" rel="noopener"
-                class="contact-link"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  width="18"
-                  height="18"
-                >
-                  <path
-                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-                  />
-                </svg>
-                @salimomrani
-              </a>
+          <div class="skill-card">
+            <h3 data-i18n="skills.ai">IA &amp; LLM</h3>
+            <div class="skill-tags">
+              <span class="tag tag-primary">Claude Code</span>
+              <span class="tag tag-primary">Codex CLI</span>
+              <span class="tag tag-primary">Spring AI</span>
+              <span class="tag">RAG</span>
+              <span class="tag">LLM</span>
+              <span class="tag">MCP</span>
+              <span class="tag">Embedding</span>
+              <span class="tag">Guardrail</span>
+              <span class="tag">VectorStore</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3 data-i18n="skills.methodologies">Méthodologies</h3>
+            <div class="skill-tags">
+              <span class="tag">Agile / Scrum</span>
+              <span class="tag">Spec-Driven Development</span>
+              <span class="tag">Pair Programming</span>
+              <span class="tag">Clean Architecture</span>
+              <span class="tag">Code Review</span>
             </div>
           </div>
         </div>
+        <div class="about-details" id="about">
+          <div class="detail-card">
+            <span class="detail-label" data-i18n="about.location">Localisation</span>
+            <span class="detail-value">Saint-Cloud, France</span>
+          </div>
+          <div class="detail-card">
+            <span class="detail-label" data-i18n="about.education">Formation</span>
+            <span class="detail-value" data-i18n="about.educationValue" data-i18n-html="true">Master Expert Info &amp; SI<br>Licence Pro Info Ind.</span>
+          </div>
+          <div class="detail-card">
+            <span class="detail-label" data-i18n="about.languages">Langues</span>
+            <span class="detail-value" data-i18n="about.languagesValue">FR natif • EN pro (TOEIC 885)</span>
+          </div>
+        </div>
       </section>
-    
-      </div>
-    </dialog>
-    <script src="script.js"></script>
+      <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-content">
+          <p class="contact-intro" data-i18n="contact.intro">Parlons de votre projet.</p>
+          <div class="contact-info">
+            <a href="mailto:omrani_salim@outlook.fr" class="contact-link"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 6L12 13 2 6"></path></svg>
+                omrani_salim@outlook.fr
+              </a>
+            <a href="tel:+33689819431" class="contact-link"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                06 89 81 94 31
+              </a>
+            <a href="https://github.com/salimomrani" target="_blank" rel="noopener" class="contact-link"><svg fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+                @salimomrani
+              </a>
+          </div>
+        </div>
+      </section>
+    </main>
   </body>
 </html>
